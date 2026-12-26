@@ -1,0 +1,39 @@
+# Sincronização mensal da base SINAPI (substitui a tarefa agendada do notebook).
+# Roda nos dias 15 a 20, às 08:00 de Brasília, até a Caixa publicar o mês; só faz commit quando o
+# arquivo muda. Se falhar, o GitHub avisa por e-mail; o Radar avisa nos dias 16 e 25 se a base atrasar.
+name: Sincronizar SINAPI
+
+on:
+  schedule:
+    - cron: "0 11 15-20 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-sinapi
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Baixar o pacote da Caixa
+        run: node scripts/sync-sinapi-ci.mjs
+      - name: Publicar se mudou
+        run: |
+          if git diff --quiet -- sinapi.xlsx; then
+            echo "Base já está atual — nada a publicar."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sinapi.xlsx
+          git commit -m "sync: $(cat .tmp/label) (auto, $(date -u +%F))"
+          git push

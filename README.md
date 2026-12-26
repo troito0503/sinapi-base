@@ -1,9 +1,14 @@
 # Base SINAPI (formato Excel) — Engenharia Criativa
 
 Hospeda o arquivo **`sinapi.xlsx`** (workbook combinado nacional `SINAPI_Referência` da Caixa,
-todas as UFs). Consumido automaticamente pelo app via a variável `SINAPI_STABLE_URL`
-(o cron mensal e o botão "Atualizar agora" importam todas as UFs deste arquivo).
+todas as UFs). O Radar de Obra lê este arquivo na rotina diária da Base de Custos e no botão
+"Verificar e atualizar agora"; se ele estiver atrasado em relação à Caixa, o Radar baixa direto
+da Caixa.
 
-**Atualização mensal:** baixe da Caixa o pacote SINAPI no formato Excel, extraia o
-`SINAPI_Referência_AAAA_MM.xlsx`, renomeie para `sinapi.xlsx` e substitua aqui (mesmo nome →
-o link não muda). A data-base é lida de dentro do arquivo.
+**Atualização automática:** a rotina [`.github/workflows/sync-sinapi.yml`](.github/workflows/sync-sinapi.yml)
+roda nos dias 15 a 20 de cada mês, às 08:00 de Brasília. Ela consulta a listagem oficial da Caixa,
+baixa o pacote SINAPI mais recente no formato Excel, extrai o `SINAPI_Referência_AAAA_MM.xlsx` e o
+grava como `sinapi.xlsx` (mesmo nome → o link não muda). Só há commit quando o arquivo muda.
+A data-base é lida de dentro do arquivo.
+
+**Rodar à mão:** aba Actions → "Sincronizar SINAPI" → Run workflow.
