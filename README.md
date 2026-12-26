@@ -5,10 +5,11 @@ todas as UFs). O Radar de Obra lê este arquivo na rotina diária da Base de Cus
 "Verificar e atualizar agora"; se ele estiver atrasado em relação à Caixa, o Radar baixa direto
 da Caixa.
 
-**Atualização automática:** a rotina [`.github/workflows/sync-sinapi.yml`](.github/workflows/sync-sinapi.yml)
-roda nos dias 15 a 20 de cada mês, às 08:00 de Brasília. Ela consulta a listagem oficial da Caixa,
-baixa o pacote SINAPI mais recente no formato Excel, extrai o `SINAPI_Referência_AAAA_MM.xlsx` e o
-grava como `sinapi.xlsx` (mesmo nome → o link não muda). Só há commit quando o arquivo muda.
-A data-base é lida de dentro do arquivo.
+**Atualização automática:** uma rotina agendada fora do GitHub roda nos dias 15 a 20 de cada mês,
+às 09:00 de Brasília. Ela consulta a listagem oficial da Caixa, baixa o pacote SINAPI mais recente
+no formato Excel, extrai o `SINAPI_Referência_AAAA_MM.xlsx` e o grava aqui como `sinapi.xlsx`
+(mesmo nome → o link não muda). Só há commit quando o arquivo muda. A data-base é lida de dentro
+do arquivo.
 
-**Rodar à mão:** aba Actions → "Sincronizar SINAPI" → Run workflow.
+A rotina do GitHub Actions ([`.github/workflows/sync-sinapi.yml`](.github/workflows/sync-sinapi.yml))
+está desativada: a Caixa bloqueia as consultas vindas dos servidores do GitHub (teste de 26/12/2026).
